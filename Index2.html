@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Himanshi 🌻</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(180deg,#0f172a,#1e293b);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+padding:25px;
+max-width:700px;
+}
+
+.sunflower{
+font-size:100px;
+cursor:pointer;
+animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-15px);}
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+color:#ffd54f;
+}
+
+.message{
+line-height:1.8;
+font-size:18px;
+margin-top:20px;
+}
+
+.heart{
+position:fixed;
+font-size:24px;
+animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+from{transform:translateY(-100px);}
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="first">
+
+<h1>🌻 For Sweetheart 🌻</h1>
+
+<p>
+Tap the sunflower for your birthday surprise
+</p>
+
+<div class="sunflower" onclick="openGift()">
+🌻
+</div>
+
+</div>
+
+<div id="second" class="hidden">
+
+<h1>Happy Birthday Himanshi 🌻</h1>
+
+<div class="message">
+
+Dear Sweetheart,
+
+Today is special because it's your birthday.
+
+You are one of those people who leave a positive impact just by being themselves.
+
+Like a sunflower always turns towards the light,
+I hope your life always turns towards happiness,
+success and beautiful moments.
+
+May your smile stay bright,
+your dreams come true,
+and your days be filled with peace and joy.
+
+Thank you for being the wonderful person that you are.
+
+Happy Birthday once again. 🌻✨
+
+<br><br>
+
+💛 — Chirag
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openGift(){
+
+document.getElementById("first").classList.add("hidden");
+document.getElementById("second").classList.remove("hidden");
+
+for(let i=0;i<80;i++){
+
+setTimeout(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=["💛","🌻","✨","❤️"][Math.floor(Math.random()*4)];
+
+h.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},5000);
+
+},i*80);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
