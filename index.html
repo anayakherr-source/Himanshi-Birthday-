@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Himanshi 🌻</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(to bottom,#07111f,#10243c);
+color:white;
+height:100vh;
+}
+
+.scene{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-5;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+p{
+max-width:800px;
+line-height:1.8;
+font-size:1.15rem;
+}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+margin-top:30px;
+font-size:1rem;
+font-weight:600;
+background:#ffd54f;
+color:#222;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.guide{
+font-size:120px;
+animation:floatGuide 2.5s ease-in-out infinite;
+}
+
+@keyframes floatGuide{
+50%{
+transform:translateY(-15px);
+}
+}
+
+.typewriter{
+min-height:140px;
+max-width:800px;
+font-size:1.2rem;
+margin-top:20px;
+}
+
+.sunflower-field{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-evenly;
+pointer-events:none;
+}
+
+.flower{
+font-size:65px;
+animation:sway 3s ease-in-out infinite;
+}
+
+.flower:nth-child(even){
+animation-delay:1s;
+}
+
+@keyframes sway{
+50%{
+transform:rotate(8deg);
+}
+}
+
+.petal{
+position:absolute;
+font-size:24px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.giftFlower{
+font-size:180px;
+cursor:pointer;
+transition:.4s;
+}
+
+.giftFlower:hover{
+transform:scale(1.08);
+}
+
+.final-title{
+font-size:4rem;
+color:#ffd54f;
+text-shadow:0 0 20px rgba(255,213,79,.7);
+}
+
+.signature{
+margin-top:25px;
+font-size:1.2rem;
+color:#ffd54f;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- Scene 1 -->
+
+<div class="scene active" id="scene1">
+
+<div class="guide">👦</div>
+
+<h1>Hello Sweetheart 🌻</h1>
+
+<div class="typewriter" id="text1"></div>
+
+<button class="btn" onclick="nextScene(2)">
+Start Journey ✨
+</button>
+
+</div>
+
+<!-- Scene 2 -->
+
+<div class="scene" id="scene2">
+
+<h1>A Small Secret 🌻</h1>
+
+<div class="typewriter" id="text2"></div>
+
+<button class="btn" onclick="nextScene(3)">
+Continue 💛
+</button>
+
+</div>
+
+<!-- Scene 3 -->
+
+<div class="scene" id="scene3">
+
+<h1>Sunflower Garden</h1>
+
+<div class="typewriter" id="text3"></div>
+
+<button class="btn" onclick="nextScene(4)">
+One Last Surprise 🎁
+</button>
+
+<div class="sunflower-field">
+<div class="flower">🌻</div>
+<div class="flower">🌻</div>
+<div class="flower">🌻</div>
+<div class="flower">🌻</div>
+<div class="flower">🌻</div>
+<div class="flower">🌻</div>
+</div>
+
+</div>
+
+<!-- Scene 4 -->
+
+<div class="scene" id="scene4">
+
+<h1>Tap The Magic Sunflower 🌻</h1>
+
+<div class="giftFlower" onclick="openGift()">
+🌻
+</div>
+
+<p style="margin-top:20px">
+A special surprise is waiting...
+</p>
+
+</div>
+
+<!-- Scene 5 -->
+
+<div class="scene" id="scene5">
+
+<h1 class="final-title">
+Happy Birthday Himanshi 🌻
+</h1>
+
+<p id="finalMessage">
+
+Dear Sweetheart,
+
+May your life always bloom like a sunflower,
+full of light, happiness and beautiful moments.
+
+Keep smiling.
+Keep shining.
+
+You make the world brighter just by being yourself. ✨
+
+</p>
+
+<div class="signature">
+— From Chirag 💛
+</div>
+
+</div>
+<script>
+
+// ----------------------
+// TYPEWRITER SYSTEM
+// ----------------------
+
+function typeWriter(text,id,speed=40){
+
+let i=0;
+const target=document.getElementById(id);
+
+target.innerHTML="";
+
+function write(){
+
+if(i<text.length){
+
+target.innerHTML+=text.charAt(i);
+i++;
+
+setTimeout(write,speed);
+
+}
+
+}
+
+write();
+
+}
+
+// ----------------------
+// DIALOGUES
+// ----------------------
+
+typeWriter(
+"Hey Himanshi 🌻. Today isn't just another day. Today is the day the world got a little brighter. Someone asked me to guide you through a small journey...",
+"text1"
+);
+
+// ----------------------
+// SCENE CONTROL
+// ----------------------
+
+function nextScene(number){
+
+document.querySelectorAll(".scene").forEach(scene=>{
+
+scene.classList.remove("active");
+
+});
+
+document
+.getElementById("scene"+number)
+.classList.add("active");
+
+if(number===2){
+
+typeWriter(
+"Do you know why sunflowers are special? Because they always turn toward the light. And somehow, you remind people of that same warmth and positivity. 🌻",
+"text2"
+);
+
+}
+
+if(number===3){
+
+typeWriter(
+"Every sunflower in this garden carries a little wish for you: happiness, laughter, success, unforgettable memories and endless smiles. ✨",
+"text3"
+);
+
+}
+
+}
+
+// ----------------------
+// FALLING PETALS
+// ----------------------
+
+function createPetal(){
+
+const petal=document.createElement("div");
+
+petal.className="petal";
+
+const petals=[
+"🌻",
+"🌼",
+"✨",
+"💛"
+];
+
+petal.innerHTML=
+petals[
+Math.floor(
+Math.random()*petals.length
+)
+];
+
+petal.style.left=
+Math.random()*100+"vw";
+
+petal.style.top="-50px";
+
+petal.style.fontSize=
+(20+Math.random()*30)+"px";
+
+petal.style.animationDuration=
+(5+Math.random()*5)+"s";
+
+document.body.appendChild(petal);
+
+setTimeout(()=>{
+
+petal.remove();
+
+},10000);
+
+}
+
+setInterval(createPetal,500);
+
+// ----------------------
+// STAR BACKGROUND
+// ----------------------
+
+const canvas=
+document.getElementById("stars");
+
+const ctx=
+canvas.getContext("2d");
+
+function resize(){
+
+canvas.width=
+window.innerWidth;
+
+canvas.height=
+window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener(
+"resize",
+resize
+);
+
+let stars=[];
+
+for(let i=0;i<200;i++){
+
+stars.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height,
+
+r:Math.random()*2,
+
+s:Math.random()*0.5
+
+});
+
+}
+
+function animateStars(){
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+ctx.fillStyle="white";
+
+stars.forEach(star=>{
+
+ctx.beginPath();
+
+ctx.arc(
+star.x,
+star.y,
+star.r,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+star.y+=star.s;
+
+if(star.y>canvas.height){
+
+star.y=0;
+
+star.x=
+Math.random()*canvas.width;
+
+}
+
+});
+
+requestAnimationFrame(
+animateStars
+);
+
+}
+
+animateStars();
+
+  </script>
+  // ----------------------
+// GIFT OPENING SYSTEM
+// ----------------------
+
+function openGift(){
+
+nextScene(5);
+
+launchConfetti();
+
+launchHearts();
+
+launchGoldenParticles();
+
+}
+
+// ----------------------
+// HEART RAIN
+// ----------------------
+
+function launchHearts(){
+
+for(let i=0;i<120;i++){
+
+setTimeout(()=>{
+
+const heart=document.createElement("div");
+
+heart.innerHTML=[
+"❤️",
+"💖",
+"💕",
+"💗",
+"💛"
+][Math.floor(Math.random()*5)];
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="-50px";
+heart.style.fontSize=
+(20+Math.random()*35)+"px";
+
+heart.style.transition=
+(4+Math.random()*3)+"s linear";
+
+heart.style.zIndex="999";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.style.top="110vh";
+heart.style.transform=
+"rotate(360deg)";
+
+},50);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+},i*70);
+
+}
+
+}
+
+// ----------------------
+// CONFETTI
+// ----------------------
+
+function launchConfetti(){
+
+for(let i=0;i<180;i++){
+
+setTimeout(()=>{
+
+const piece=
+document.createElement("div");
+
+piece.style.position="fixed";
+
+piece.style.width="10px";
+piece.style.height="10px";
+
+piece.style.left=
+Math.random()*100+"vw";
+
+piece.style.top="-20px";
+
+piece.style.background=
+[
+"#FFD54F",
+"#FFEB3B",
+"#FFFFFF",
+"#FFC107"
+][Math.floor(Math.random()*4)];
+
+piece.style.zIndex="999";
+
+document.body.appendChild(piece);
+
+const duration=
+3000+Math.random()*3000;
+
+piece.animate([
+{
+transform:"translateY(0) rotate(0deg)"
+},
+{
+transform:
+`translateY(${window.innerHeight+100}px)
+rotate(${Math.random()*1000}deg)`
+}
+],
+{
+duration:duration
+});
+
+setTimeout(()=>{
+
+piece.remove();
+
+},duration);
+
+},i*20);
+
+}
+
+}
+
+// ----------------------
+// GOLDEN PARTICLES
+// ----------------------
+
+function launchGoldenParticles(){
+
+for(let i=0;i<140;i++){
+
+setTimeout(()=>{
+
+const particle=
+document.createElement("div");
+
+particle.innerHTML="✨";
+
+particle.style.position="fixed";
+
+particle.style.left="50%";
+particle.style.top="50%";
+
+particle.style.fontSize=
+(15+Math.random()*25)+"px";
+
+particle.style.zIndex="999";
+
+document.body.appendChild(
+particle
+);
+
+const x=
+(Math.random()-0.5)*900;
+
+const y=
+(Math.random()-0.5)*700;
+
+particle.animate([
+{
+transform:
+"translate(0,0)",
+opacity:1
+},
+{
+transform:
+`translate(${x}px,${y}px)`,
+opacity:0
+}
+],
+{
+duration:2500
+});
+
+setTimeout(()=>{
+
+particle.remove();
+
+},2500);
+
+},i*15);
+
+}
+
+}
+
+// ----------------------
+// FINAL MESSAGE GLOW
+// ----------------------
+
+setInterval(()=>{
+
+const title=
+document.querySelector(
+".final-title"
+);
+
+if(title){
+
+title.style.textShadow=
+`0 0 ${
+20+Math.random()*20
+}px rgba(255,213,79,.9)`;
+
+}
+
+},700);
+
+// ----------------------
+// AUTO PETAL BOOST
+// ----------------------
+
+function birthdayPetalStorm(){
+
+for(let i=0;i<50;i++){
+
+setTimeout(()=>{
+
+createPetal();
+
+},i*80);
+
+}
+
+}
+
+setTimeout(
+birthdayPetalStorm,
+3000
+);
